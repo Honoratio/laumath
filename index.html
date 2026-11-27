@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="LauMath" />
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161817" media="(prefers-color-scheme: dark)" />
+  <title>LauMath</title>
+
+  <!-- Ícone SVG inline minimalista + geração automática em PNG para máxima compatibilidade no iOS -->
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%2352796F'/%3E%3Cpath d='M90 36C66 56 58 84 72 106C84 86 96 66 90 36Z' fill='%23FAF9F6' fill-opacity='0.92'/%3E%3Cpath d='M92 48C114 66 120 90 106 108C96 92 88 72 92 48Z' fill='%23FAF9F6' fill-opacity='0.58'/%3E%3Ctext x='90' y='142' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='25' font-weight='700' letter-spacing='-0.5' fill='%23FAF9F6'%3ELauMath%3C/text%3E%3C/svg%3E" />
+  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2352796F'/%3E%3Cpath d='M90 36C66 56 58 84 72 106C84 86 96 66 90 36Z' fill='%23FAF9F6' fill-opacity='0.92'/%3E%3Cpath d='M92 48C114 66 120 90 106 108C96 92 88 72 92 48Z' fill='%23FAF9F6' fill-opacity='0.58'/%3E%3Ctext x='90' y='142' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='25' font-weight='700' letter-spacing='-0.5' fill='%23FAF9F6'%3ELauMath%3C/text%3E%3C/svg%3E" />
+
+  <script>
+    // Converte o ícone SVG para PNG em tempo de execução para o Safari do iPhone salvar com nitidez na Tela de Início
+    (function () {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.fillStyle = '#52796F';
+        ctx.fillRect(0, 0, 180, 180);
+
+        // Folha minimalista esquerda
+        ctx.fillStyle = 'rgba(250, 249, 246, 0.94)';
+        ctx.beginPath();
+        ctx.moveTo(90, 34);
+        ctx.bezierCurveTo(64, 54, 56, 84, 72, 106);
+        ctx.bezierCurveTo(84, 86, 96, 66, 90, 34);
+        ctx.fill();
+
+        // Folha minimalista direita
+        ctx.fillStyle = 'rgba(250, 249, 246, 0.58)';
+        ctx.beginPath();
+        ctx.moveTo(92, 46);
+        ctx.bezierCurveTo(116, 64, 122, 90, 106, 108);
+        ctx.bezierCurveTo(96, 92, 88, 72, 92, 46);
+        ctx.fill();
+
+        // Tipografia LauMath
+        ctx.fillStyle = '#FAF9F6';
+        ctx.font = '700 25px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('LauMath', 90, 144);
+
+        const appleIcon = document.getElementById('apple-icon');
+        if (appleIcon) appleIcon.href = canvas.toDataURL('image/png');
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --card: #FFFFFF;
+      --border: #E8E6E1;
+      --primary: #52796F;
+      --primary-deep: #354F52;
+      --primary-tint: rgba(82, 121, 111, 0.11);
+      --primary-tint-strong: rgba(82, 121, 111, 0.18);
+      --text: #2B2D42;
+      --text-muted: #6C757D;
+      --key-bg: #FFFFFF;
+      --key-alt: #F1EFEA;
+      --key-active: #E4E1D9;
+      --success-bg: #EFF5F2;
+      --success-border: #C8DDD4;
+      --warn-bg: #FDF5F2;
+      --warn-border: #EAD0C7;
+      --warn-accent: #A85746;
+      --shadow: 0 2px 12px rgba(43, 45, 66, 0.04);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161817;
+        --card: #1F2220;
+        --border: #2D322F;
+        --primary: #6B9080;
+        --primary-deep: #8AB09F;
+        --primary-tint: rgba(107, 144, 128, 0.15);
+        --primary-tint-strong: rgba(107, 144, 128, 0.24);
+        --text: #F1F3F2;
+        --text-muted: #9BA39E;
+        --key-bg: #252927;
+        --key-alt: #1B1E1C;
+        --key-active: #313633;
+        --success-bg: #1D2924;
+        --success-border: #324A40;
+        --warn-bg: #291F1D;
+        --warn-border: #4A3531;
+        --warn-accent: #E08A79;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header Inicial */
+    .home-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .greeting {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary-deep);
+      margin: 0 0 4px 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    .icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Resumo de Progresso */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 12px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+
+    .stat-value.accent {
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Seletor de Tamanho da Bateria */
+    .segmented-wrap {
+      background: var(--key-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .seg-btn {
+      min-height: 48px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Trilha dos 8 Módulos */
+    .section-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 10px 4px;
+    }
+
+    .modules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 12px;
+    }
+
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .module-card.completed {
+      border-color: var(--primary);
+    }
+
+    .module-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: 0;
+    }
+
+    .module-main:active {
+      opacity: 0.78;
+    }
+
+    .module-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary-tint);
+      color: var(--primary-deep);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .module-card.completed .module-num {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .module-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .module-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 4px 0;
+      line-height: 1.3;
+    }
+
+    .module-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .module-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .module-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .module-status.done {
+      color: var(--primary);
+    }
+
+    .yt-link {
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--primary-tint);
+      color: var(--primary-deep);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+
+    .yt-link:active {
+      opacity: 0.75;
+    }
+
+    /* Tela de Prática */
+    .practice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .back-btn {
+      min-height: 48px;
+      padding: 0 12px 0 6px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-deep);
+      background: var(--primary-tint);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .q-yt-mini {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 6px;
+      touch-action: manipulation;
+    }
+
+    .q-prompt {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 0 0 10px 0;
+      letter-spacing: -0.01em;
+    }
+
+    .q-prompt.math-big {
+      font-size: 24px;
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .q-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Frações visuais */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.85em;
+      line-height: 1.05;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px 4px;
+    }
+
+    .frac > span:last-child {
+      padding: 2px 4px 0 4px;
+    }
+
+    /* Campo de Resposta Customizado (Sem <input> nativo) */
+    .answer-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      min-height: 58px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .answer-box.focused {
+      border-color: var(--primary);
+    }
+
+    .answer-box.correct {
+      border-color: var(--primary);
+      background: var(--success-bg);
+    }
+
+    .answer-box.wrong {
+      border-color: var(--warn-accent);
+      background: var(--warn-bg);
+    }
+
+    .answer-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .answer-value-wrap {
+      display: flex;
+      align-items: center;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+
+    .answer-placeholder {
+      color: var(--text-muted);
+      opacity: 0.45;
+      font-weight: 500;
+      font-size: 18px;
+    }
+
+    .caret {
+      width: 2px;
+      height: 26px;
+      background: var(--primary);
+      margin-left: 2px;
+      border-radius: 2px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Teclado Numérico Próprio */
+    .keypad {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .keypad.hidden {
+      display: none;
+    }
+
+    .key {
+      min-height: 52px;
+      border-radius: 14px;
+      background: var(--key-bg);
+      border: 1px solid var(--border);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      transition: transform 0.08s ease, background-color 0.1s ease;
+    }
+
+    .key:active {
+      transform: scale(0.95);
+      background: var(--key-active);
+    }
+
+    .key.alt {
+      background: var(--key-alt);
+      font-size: 18px;
+      color: var(--primary-deep);
+    }
+
+    .key.clear-key {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .key.submit {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .key.submit:active {
+      background: var(--primary-deep);
+    }
+
+    /* Card de Feedback (Acerto / Erro Didático) */
+    .feedback-card {
+      display: none;
+      flex-direction: column;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: auto;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-card.show {
+      display: flex;
+    }
+
+    .feedback-card.success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .feedback-card.error {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+    }
+
+    .feedback-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+      line-height: 1.35;
+    }
+
+    .feedback-card.success .feedback-title {
+      color: var(--primary-deep);
+    }
+
+    .feedback-card.error .feedback-title {
+      color: var(--warn-accent);
+    }
+
+    .feedback-sub {
+      font-size: 14px;
+      color: var(--text);
+      margin: 0 0 10px 0;
+      line-height: 1.45;
+    }
+
+    .steps-list {
+      margin: 6px 0 16px 0;
+      padding: 12px 14px;
+      background: var(--card);
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-item {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+      display: flex;
+      gap: 8px;
+    }
+
+    .step-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--primary-tint);
+      color: var(--primary-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 15px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 15px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    .secondary-btn:active {
+      opacity: 0.78;
+    }
+
+    /* Tela de Conclusão */
+    .summary-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-emblem {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: var(--primary-tint);
+      color: var(--primary);
+      margin: 0 auto 16px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .summary-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+
+    .summary-msg {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0 0 22px 0;
+      line-height: 1.45;
+    }
+
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modal de Backup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0 0 14px 0;
+    }
+
+    .code-area {
+      width: 100%;
+      min-height: 76px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      padding: 11px 12px;
+      resize: none;
+      margin-bottom: 10px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-toast {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      text-align: center;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- TELA INICIAL -->
+    <section id="view-home" class="view active">
+      <header class="home-header">
+        <div>
+          <p id="greeting-text" class="greeting">Bom estudo hoje, amor</p>
+          <div class="brand-row">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3C7.5 6.8 6 12 8.6 16.2C10.8 12.4 13.1 8.6 12 3Z" fill="#FAF9F6"/>
+                <path d="M12.4 5.5C16.6 8.9 17.7 13.5 15.1 16.8C13.2 13.7 11.7 10 12.4 5.5Z" fill="#FAF9F6" fill-opacity="0.6"/>
+              </svg>
+            </span>
+            <h1 class="brand-title">LauMath</h1>
+          </div>
+        </div>
+        <button id="open-backup-btn" class="icon-btn" aria-label="Salvar ou restaurar progresso">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div id="stat-streak" class="stat-value accent">0 dias</div>
+          <div class="stat-label">Ofensiva</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-modules" class="stat-value">0/8</div>
+          <div class="stat-label">Módulos</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-stars" class="stat-value">★ 0</div>
+          <div class="stat-label">Acertos</div>
+        </div>
+      </div>
+
+      <div class="segmented-wrap" role="group" aria-label="Tamanho da bateria">
+        <button id="len-5" class="seg-btn active" type="button">Bateria leve (5)</button>
+        <button id="len-10" class="seg-btn" type="button">Treino completo (10)</button>
+      </div>
+
+      <h2 class="section-caption">Trilha de Matemática Básica</h2>
+      <div id="modules-list" class="modules-list"></div>
+    </section>
+
+    <!-- TELA DE PRÁTICA -->
+    <section id="view-practice" class="view">
+      <div class="practice-top">
+        <button id="back-home-btn" class="back-btn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          Início
+        </button>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="progress-count" class="progress-count">1/5</span>
+      </div>
+
+      <article class="question-card">
+        <div class="q-meta">
+          <span id="q-tag" class="q-tag">Módulo 1</span>
+          <a id="q-yt-link" class="q-yt-mini" href="https://www.youtube.com/playlist?list=PLTPg64KdGgYgFpOFt2TETLdEuBB4fvxxf" target="_blank" rel="noopener noreferrer">
+            Rever aula no YouTube ↗
+          </a>
+        </div>
+        <p id="q-prompt" class="q-prompt"></p>
+        <p id="q-hint" class="q-hint"></p>
+      </article>
+
+      <div id="answer-box" class="answer-box focused" aria-live="polite">
+        <span class="answer-label">Sua resposta</span>
+        <div class="answer-value-wrap">
+          <span id="answer-text" class="answer-placeholder">Toque nos números</span>
+          <span id="answer-caret" class="caret"></span>
+        </div>
+      </div>
+
+      <!-- Feedback de Acerto / Erro com Passo a Passo -->
+      <div id="feedback-card" class="feedback-card">
+        <h3 id="feedback-title" class="feedback-title"></h3>
+        <p id="feedback-sub" class="feedback-sub"></p>
+        <div id="steps-list" class="steps-list" style="display:none;"></div>
+        <button id="next-btn" class="primary-btn" type="button">Continuar</button>
+      </div>
+
+      <!-- Teclado Numérico Próprio (Sem teclado nativo do iPhone) -->
+      <div id="keypad" class="keypad" role="group" aria-label="Teclado numérico">
+        <button class="key" data-key="7" type="button">7</button>
+        <button class="key" data-key="8" type="button">8</button>
+        <button class="key" data-key="9" type="button">9</button>
+        <button class="key alt" data-action="backspace" type="button" aria-label="Apagar">⌫</button>
+
+        <button class="key" data-key="4" type="button">4</button>
+        <button class="key" data-key="5" type="button">5</button>
+        <button class="key" data-key="6" type="button">6</button>
+        <button class="key alt" data-key="-" type="button" aria-label="Sinal negativo">−</button>
+
+        <button class="key" data-key="1" type="button">1</button>
+        <button class="key" data-key="2" type="button">2</button>
+        <button class="key" data-key="3" type="button">3</button>
+        <button class="key alt" data-key="/" type="button" aria-label="Barra de fração">/</button>
+
+        <button class="key clear-key" data-action="clear" type="button">Limpar</button>
+        <button class="key" data-key="0" type="button">0</button>
+        <button class="key alt" data-key="," type="button" aria-label="Vírgula decimal">,</button>
+        <button class="key submit" data-action="submit" type="button">Conferir</button>
+      </div>
+    </section>
+
+    <!-- TELA DE CONCLUSÃO DA BATERIA -->
+    <section id="view-summary" class="view">
+      <div class="summary-wrap">
+        <div class="summary-card">
+          <div class="summary-emblem">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h2 class="summary-title">Meta concluída! Você está voando, amor.</h2>
+          <p id="summary-sub" class="summary-msg">Mais um passo firme na sua base de matemática.</p>
+
+          <div class="summary-metrics">
+            <div>
+              <div id="sum-score" class="stat-value accent">5/5</div>
+              <div class="stat-label">Acertos</div>
+            </div>
+            <div>
+              <div id="sum-acc" class="stat-value">100%</div>
+              <div class="stat-label">Precisão</div>
+            </div>
+            <div>
+              <div id="sum-streak" class="stat-value">1 dia</div>
+              <div class="stat-label">Ofensiva</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="retry-btn" class="primary-btn" type="button">Praticar nova bateria</button>
+        <button id="summary-home-btn" class="secondary-btn" type="button">Escolher outro módulo</button>
+        <a class="secondary-btn" href="https://www.youtube.com/playlist?list=PLTPg64KdGgYgFpOFt2TETLdEuBB4fvxxf" target="_blank" rel="noopener noreferrer">
+          Rever aula no YouTube ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE EXPORTAR / IMPORTAR PROGRESSO -->
+  <div id="backup-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Seu Progresso</h3>
+        <button id="close-modal-btn" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <p class="modal-text">
+        Tudo fica salvo automaticamente neste iPhone. Se quiser guardar uma cópia ou passar para outro aparelho, copie ou cole o código abaixo:
+      </p>
+      <textarea id="backup-code" class="code-area" spellcheck="false" placeholder="Cole aqui seu código LM1-..."></textarea>
+      <div class="modal-actions">
+        <button id="copy-code-btn" class="secondary-btn" type="button">Copiar código</button>
+        <button id="import-code-btn" class="primary-btn" type="button" style="min-height:50px;">Restaurar</button>
+      </div>
+      <div id="modal-toast" class="modal-toast"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PLAYLIST_URL = 'https://www.youtube.com/playlist?list=PLTPg64KdGgYgFpOFt2TETLdEuBB4fvxxf';
+      const STORAGE_KEY = 'laumath_progress_v1';
+
+      const GREETINGS = [
+        'Bom estudo hoje, amor',
+        'Pronta para mais um passo, amor?',
+        'Um pouco cada dia, amor',
+        'Que bom te ver por aqui, amor'
+      ];
+
+      const PRAISES = [
+        'Isso aí, amor! De primeira.',
+        'Mandou muito bem, amor!',
+        'Perfeito! Mais uma dominada.',
+        'Arrasou, amor! Exatamente isso.',
+        'Brilhou, amor! Conta certinha.'
+      ];
+
+      // Utilitários Matemáticos
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const gcd = (a, b) => {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a || 1;
+      };
+      const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+
+      function fmtDec(n) {
+        const rounded = Math.round(n * 10000) / 10000;
+        return String(rounded).replace('.', ',');
+      }
+
+      function fracHTML(n, d) {
+        if (d === 1) return `<strong>${n}</strong>`;
+        return `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+      }
+
+      function primeFactorsText(n) {
+        let num = n;
+        const counts = {};
+        let d = 2;
+        while (num > 1) {
+          while (num % d === 0) {
+            counts[d] = (counts[d] || 0) + 1;
+            num /= d;
+          }
+          d++;
+        }
+        return Object.entries(counts)
+          .map(([base, exp]) => (exp > 1 ? `${base}<sup>${exp}</sup>` : `${base}`))
+          .join(' × ');
+      }
+
+      // Parser da Resposta Digitada
+      function parseAnswer(raw) {
+        const clean = raw.trim().replace(/\s+/g, '');
+        if (!clean || clean === '-' || clean === ',' || clean === '/') return null;
+
+        if (clean.includes('/')) {
+          const parts = clean.split('/');
+          if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+          if (parts[0].includes(',') || parts[1].includes(',')) return null;
+          const num = Number(parts[0]);
+          const den = Number(parts[1]);
+          if (!Number.isInteger(num) || !Number.isInteger(den) || den === 0) return null;
+          const sign = den < 0 ? -1 : 1;
+          return {
+            type: 'fraction',
+            num: num * sign,
+            den: Math.abs(den),
+            value: num / den
+          };
+        }
+
+        const commaCount = (clean.match(/,/g) || []).length;
+        if (commaCount > 1) return null;
+        const normalized = clean.replace(',', '.');
+        const val = Number(normalized);
+        if (!Number.isFinite(val)) return null;
+        return {
+          type: 'number',
+          value: val
+        };
+      }
+
+      // 8 Módulos Progressivos (Baseados na Playlist de Matemática Básica do Prof. Ferretto)
+      const MODULES = [
+        {
+          id: 1,
+          title: 'As Quatro Operações e Expressões',
+          desc: 'Inteiros, decimais e ordem de prioridade nas expressões.',
+          generate() {
+            const type = randInt(1, 4);
+
+            if (type === 1) {
+              // Prioridade: multiplicação antes de soma/subtração
+              const a = randInt(4, 18);
+              const b = randInt(2, 8);
+              const c = randInt(3, 9);
+              const d = randInt(1, 10);
+              const ans = a + b * c - d;
+              return {
+                tag: 'Ordem de prioridade',
+                prompt: `${a} + ${b} × ${c} − ${d}`,
+                big: true,
+                hint: 'Resolva primeiro a multiplicação',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Multiplicação vem antes de soma e subtração: <strong>${b} × ${c} = ${b * c}</strong>.`,
+                  `Substituindo na expressão: <strong>${a} + ${b * c} − ${d}</strong>.`,
+                  `Agora da esquerda para a direita: <strong>${a + b * c} − ${d} = ${ans}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 2) {
+              // Parênteses + divisão exata
+              const div = randInt(2, 7);
+              const quot = randInt(3, 11);
+              const total = div * quot;
+              const p1 = randInt(4, total - 2);
+              const p2 = total - p1;
+              const extra = randInt(2, 12);
+              const ans = quot + extra;
+              return {
+                tag: 'Parênteses e divisão',
+                prompt: `(${p1} + ${p2}) ÷ ${div} + ${extra}`,
+                big: true,
+                hint: 'Comece pelo que está dentro dos parênteses',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Resolvemos primeiro os parênteses: <strong>${p1} + ${p2} = ${total}</strong>.`,
+                  `Em seguida, fazemos a divisão: <strong>${total} ÷ ${div} = ${quot}</strong>.`,
+                  `Por fim, somamos: <strong>${quot} + ${extra} = ${ans}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 3) {
+              // Operações com decimais exatos
+              const isSub = Math.random() < 0.5;
+              if (isSub) {
+                const whole = randInt(6, 15);
+                const subTenths = randInt(12, 48); // 1,2 a 4,8
+                const subVal = subTenths / 10;
+                const ans = Math.round((whole - subVal) * 10) / 10;
+                return {
+                  tag: 'Números decimais',
+                  prompt: `${whole} − ${fmtDec(subVal)}`,
+                  big: true,
+                  hint: 'Use vírgula se o resultado for decimal',
+                  answerDisplay: fmtDec(ans),
+                  check: (p) => Math.abs(p.value - ans) < 1e-6,
+                  steps: [
+                    `Escrevemos ${whole} como <strong>${whole},0</strong> para alinhar vírgula embaixo de vírgula.`,
+                    `Subtraindo ${fmtDec(subVal)} de ${whole},0 chegamos a <strong>${fmtDec(ans)}</strong>.`
+                  ]
+                };
+              } else {
+                const a = randInt(12, 45) / 10;
+                const b = randInt(15, 55) / 10;
+                const ans = Math.round((a + b) * 10) / 10;
+                return {
+                  tag: 'Números decimais',
+                  prompt: `${fmtDec(a)} + ${fmtDec(b)}`,
+                  big: true,
+                  hint: 'Alinhe as casas decimais (use vírgula)',
+                  answerDisplay: fmtDec(ans),
+                  check: (p) => Math.abs(p.value - ans) < 1e-6,
+                  steps: [
+                    `Somamos primeiro os décimos e depois a parte inteira alinhando a vírgula.`,
+                    `<strong>${fmtDec(a)} + ${fmtDec(b)} = ${fmtDec(ans)}</strong>.`
+                  ]
+                };
+              }
+            }
+
+            // Jogo de sinais com inteiros
+            const a = randInt(3, 9);
+            const b = randInt(2, 6);
+            const c = randInt(4, 14);
+            const ans = (-a) * (-b) - c;
+            return {
+              tag: 'Números inteiros',
+              prompt: `(−${a}) × (−${b}) − ${c}`,
+              big: true,
+              hint: 'Lembre-se da regra de sinais na multiplicação',
+              answerDisplay: String(ans),
+              check: (p) => Math.abs(p.value - ans) < 1e-6,
+              steps: [
+                `Na multiplicação, sinais iguais dão resultado positivo: <strong>(−${a}) × (−${b}) = +${a * b}</strong>.`,
+                `Agora subtraímos: <strong>${a * b} − ${c} = ${ans}</strong>.`
+              ]
+            };
+          }
+        },
+
+        {
+          id: 2,
+          title: 'Múltiplos, Divisores, MMC e MDC',
+          desc: 'Fatoração prima, MMC, MDC e problemas de coincidência.',
+          generate() {
+            const pairs = [
+              [6, 8], [6, 9], [8, 12], [9, 12], [10, 15],
+              [12, 15], [12, 16], [12, 18], [14, 21], [15, 20],
+              [16, 24], [18, 24], [20, 30]
+            ];
+            const [a, b] = pick(pairs);
+            const type = randInt(1, 4);
+
+            if (type === 1) {
+              const ans = lcm(a, b);
+              return {
+                tag: 'Cálculo de MMC',
+                prompt: `Qual é o MMC(${a}, ${b})?`,
+                big: true,
+                hint: 'Menor múltiplo comum positivo',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Fatorando: <strong>${a} = ${primeFactorsText(a)}</strong> e <strong>${b} = ${primeFactorsText(b)}</strong>.`,
+                  `No MMC pegamos todos os fatores primos elevados ao maior expoente.`,
+                  `Multiplicando esses fatores, encontramos <strong>MMC(${a}, ${b}) = ${ans}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 2) {
+              const ans = gcd(a, b);
+              return {
+                tag: 'Cálculo de MDC',
+                prompt: `Qual é o MDC(${a}, ${b})?`,
+                big: true,
+                hint: 'Maior divisor comum',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Fatorando: <strong>${a} = ${primeFactorsText(a)}</strong> e <strong>${b} = ${primeFactorsText(b)}</strong>.`,
+                  `No MDC pegamos apenas os fatores primos em comum com o menor expoente.`,
+                  `Logo, <strong>MDC(${a}, ${b}) = ${ans}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 3) {
+              const ans = lcm(a, b);
+              return {
+                tag: 'Problema de MMC',
+                prompt: `Dois ônibus passam pelo mesmo ponto a cada <strong>${a} min</strong> e <strong>${b} min</strong>. Se passaram juntos agora, daqui a quantos minutos se encontrarão de novo?`,
+                big: false,
+                hint: 'Digite o tempo em minutos',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Problemas de encontros periódicos são resolvidos com o <strong>MMC</strong>.`,
+                  `Calculamos o <strong>MMC(${a}, ${b})</strong>: fatorando temos ${primeFactorsText(a)} e ${primeFactorsText(b)}.`,
+                  `Eles voltam a se encontrar após <strong>${ans} minutos</strong>.`
+                ]
+              };
+            }
+
+            const ans = gcd(a, b);
+            return {
+              tag: 'Problema de MDC',
+              prompt: `Temos <strong>${a}</strong> bombons de morango e <strong>${b}</strong> de chocolate para dividir em caixas iguais, sem sobrar nenhum. Qual o <strong>maior número de caixas</strong> que dá para montar?`,
+              big: false,
+              hint: 'Digite a quantidade máxima de caixas',
+              answerDisplay: String(ans),
+              check: (p) => Math.abs(p.value - ans) < 1e-6,
+              steps: [
+                `Dividir quantidades diferentes no maior número possível de grupos iguais pede o <strong>MDC</strong>.`,
+                `Fatorando: ${a} = ${primeFactorsText(a)} e ${b} = ${primeFactorsText(b)}.`,
+                `O maior divisor comum é <strong>MDC(${a}, ${b}) = ${ans} caixas</strong>.`
+              ]
+            };
+          }
+        },
+
+        {
+          id: 3,
+          title: 'Frações e Números Decimais',
+          desc: 'Simplificação, operações com frações e conversão decimal.',
+          generate() {
+            const type = randInt(1, 4);
+
+            if (type === 1) {
+              // Simplificação
+              const bases = [[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,6],[5,6],[3,8],[5,8]];
+              const [p, q] = pick(bases);
+              const k = randInt(2, 6);
+              const num = p * k;
+              const den = q * k;
+              return {
+                tag: 'Simplificação',
+                prompt: `Simplifique ao máximo a fração ${fracHTML(num, den)}`,
+                big: true,
+                hint: 'Digite na forma a/b (ex: 3/4)',
+                answerDisplay: `${p}/${q}`,
+                check: (parsed) => parsed.type === 'fraction' && parsed.num === p && parsed.den === q,
+                customFeedback: (parsed) => {
+                  if (Math.abs(parsed.value - p / q) < 1e-6) {
+                    return 'O valor é equivalente, amor, mas ainda dá para simplificar mais até ficar irredutível!';
+                  }
+                  return null;
+                },
+                steps: [
+                  `Procuramos o maior número que divide <strong>${num}</strong> e <strong>${den}</strong> ao mesmo tempo: é o <strong>${k}</strong>.`,
+                  `Dividindo em cima e embaixo por ${k}: <strong>${num}÷${k} = ${p}</strong> e <strong>${den}÷${k} = ${q}</strong>.`,
+                  `Fração irredutível: <strong>${p}/${q}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 2) {
+              // Soma ou subtração de frações
+              const combos = [
+                { a: 1, b: 2, c: 1, d: 3, op: '+' },
+                { a: 1, b: 2, c: 1, d: 4, op: '+' },
+                { a: 2, b: 3, c: 1, d: 6, op: '+' },
+                { a: 3, b: 4, c: 1, d: 2, op: '−' },
+                { a: 5, b: 6, c: 1, d: 3, op: '−' },
+                { a: 2, b: 5, c: 3, d: 10, op: '+' },
+                { a: 3, b: 4, c: 1, d: 6, op: '−' }
+              ];
+              const item = pick(combos);
+              const m = lcm(item.b, item.d);
+              const na = item.a * (m / item.b);
+              const nc = item.c * (m / item.d);
+              const rawNum = item.op === '+' ? na + nc : na - nc;
+              const g = gcd(rawNum, m);
+              const rn = rawNum / g;
+              const rd = m / g;
+              const ansStr = rd === 1 ? String(rn) : `${rn}/${rd}`;
+
+              return {
+                tag: 'Operação com frações',
+                prompt: `${fracHTML(item.a, item.b)} ${item.op} ${fracHTML(item.c, item.d)}`,
+                big: true,
+                hint: 'Digite a fração simplificada (ex: 5/6)',
+                answerDisplay: ansStr,
+                check: (parsed) => Math.abs(parsed.value - rn / rd) < 1e-6,
+                steps: [
+                  `Igualamos os denominadores usando o MMC(${item.b}, ${item.d}) = <strong>${m}</strong>.`,
+                  `Reescrevemos: <strong>${na}/${m} ${item.op} ${nc}/${m} = ${rawNum}/${m}</strong>.`,
+                  g > 1
+                    ? `Simplificando por ${g}, chegamos a <strong>${ansStr}</strong>.`
+                    : `Como não dá para simplificar mais, a resposta é <strong>${ansStr}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 3) {
+              // Multiplicação de frações
+              const mults = [
+                { a: 2, b: 3, c: 3, d: 5 },
+                { a: 3, b: 4, c: 2, d: 9 },
+                { a: 4, b: 5, c: 5, d: 8 },
+                { a: 3, b: 7, c: 7, d: 6 },
+                { a: 2, b: 5, c: 3, d: 4 }
+              ];
+              const { a, b, c, d } = pick(mults);
+              const prodN = a * c;
+              const prodD = b * d;
+              const g = gcd(prodN, prodD);
+              const rn = prodN / g;
+              const rd = prodD / g;
+              return {
+                tag: 'Multiplicação de frações',
+                prompt: `${fracHTML(a, b)} × ${fracHTML(c, d)}`,
+                big: true,
+                hint: 'Multiplique numerador com numerador e simplifique',
+                answerDisplay: `${rn}/${rd}`,
+                check: (parsed) => Math.abs(parsed.value - rn / rd) < 1e-6,
+                steps: [
+                  `Multiplicamos direto: cima com cima (<strong>${a} × ${c} = ${prodN}</strong>) e baixo com baixo (<strong>${b} × ${d} = ${prodD}</strong>).`,
+                  `Ficamos com <strong>${prodN}/${prodD}</strong>.`,
+                  `Simplificando por ${g}, obtemos <strong>${rn}/${rd}</strong>.`
+                ]
+              };
+            }
+
+            // Conversão fração -> decimal exato
+            const convs = [
+              { n: 1, d: 2, dec: 0.5 },
+              { n: 1, d: 4, dec: 0.25 },
+              { n: 3, d: 4, dec: 0.75 },
+              { n: 1, d: 5, dec: 0.2 },
+              { n: 2, d: 5, dec: 0.4 },
+              { n: 3, d: 5, dec: 0.6 },
+              { n: 4, d: 5, dec: 0.8 },
+              { n: 3, d: 2, dec: 1.5 }
+            ];
+            const item = pick(convs);
+            return {
+              tag: 'Fração para decimal',
+              prompt: `Escreva ${fracHTML(item.n, item.d)} na forma decimal`,
+              big: true,
+              hint: 'Divida o numerador pelo denominador (use vírgula)',
+              answerDisplay: fmtDec(item.dec),
+              check: (parsed) => Math.abs(parsed.value - item.dec) < 1e-6,
+              steps: [
+                `Toda fração representa uma divisão do número de cima pelo de baixo.`,
+                `Dividindo <strong>${item.n} ÷ ${item.d}</strong>, encontramos <strong>${fmtDec(item.dec)}</strong>.`
+              ]
+            };
+          }
+        },
+
+        {
+          id: 4,
+          title: 'Potenciação e Radiciação',
+          desc: 'Propriedades de potências, expoentes especiais e raízes exatas.',
+          generate() {
+            const type = randInt(1, 4);
+
+            if (type === 1) {
+              // Propriedade de potência mesma base
+              const base = pick([2, 3, 5]);
+              const e1 = randInt(3, 6);
+              const e2 = randInt(2, 5);
+              const diff = randInt(1, 3);
+              const e3 = e1 + e2 - diff;
+              const ans = Math.pow(base, diff);
+              return {
+                tag: 'Propriedades de potências',
+                prompt: `Calcule ${fracHTML(`${base}<sup>${e1}</sup> × ${base}<sup>${e2}</sup>`, `${base}<sup>${e3}</sup>`)}`,
+                big: true,
+                hint: 'Some os expoentes na multiplicação e subtraia na divisão',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Na multiplicação de mesma base, somamos os expoentes: <strong>${base}<sup>${e1}+${e2}</sup> = ${base}<sup>${e1 + e2}</sup></strong>.`,
+                  `Na divisão de mesma base, subtraímos os expoentes: <strong>${base}<sup>${e1 + e2}−${e3}</sup> = ${base}<sup>${diff}</sup></strong>.`,
+                  `Calculando a potência final: <strong>${base}<sup>${diff}</sup> = ${ans}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 2) {
+              // Expoente zero e negativo
+              const baseZero = randInt(3, 19);
+              const expNeg = pick([1, 2]);
+              const ans = expNeg === 1 ? 1.5 : 1.25;
+              const fracAns = expNeg === 1 ? '3/2' : '5/4';
+              return {
+                tag: 'Expoentes zero e negativo',
+                prompt: `Calcule <strong>${baseZero}<sup>0</sup> + 2<sup>−${expNeg}</sup></strong>`,
+                big: true,
+                hint: 'Pode responder em decimal ou fração',
+                answerDisplay: `${fmtDec(ans)} (ou ${fracAns})`,
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Todo número diferente de zero elevado a 0 vale 1: <strong>${baseZero}<sup>0</sup> = 1</strong>.`,
+                  `Expoente negativo inverte a base: <strong>2<sup>−${expNeg}</sup> = 1/${Math.pow(2, expNeg)} = ${fmtDec(1 / Math.pow(2, expNeg))}</strong>.`,
+                  `Somando: <strong>1 + ${fmtDec(1 / Math.pow(2, expNeg))} = ${fmtDec(ans)}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 3) {
+              // Raiz quadrada e cúbica exata
+              const a = randInt(4, 14);
+              const c = randInt(2, 5);
+              const isAdd = Math.random() < 0.5;
+              const ans = isAdd ? a + c : a - c;
+              const op = isAdd ? '+' : '−';
+              return {
+                tag: 'Raízes exatas',
+                prompt: `√${a * a} ${op} ∛${c * c * c}`,
+                big: true,
+                hint: 'Calcule cada raiz separadamente',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `A raiz quadrada de ${a * a} é <strong>${a}</strong> (pois ${a}² = ${a * a}).`,
+                  `A raiz cúbica de ${c * c * c} é <strong>${c}</strong> (pois ${c}³ = ${c * c * c}).`,
+                  `Fazendo a conta: <strong>${a} ${op} ${c} = ${ans}</strong>.`
+                ]
+              };
+            }
+
+            // Propriedade de divisão de radicais
+            const k = pick([2, 3, 5, 6]);
+            const r = randInt(3, 9);
+            const bigRad = k * r * r;
+            return {
+              tag: 'Propriedade de raízes',
+              prompt: `Calcule <strong>√${bigRad} ÷ √${k}</strong>`,
+              big: true,
+              hint: 'Junte as duas raízes em uma única divisão',
+              answerDisplay: String(r),
+              check: (p) => Math.abs(p.value - r) < 1e-6,
+              steps: [
+                `Divisão de raízes quadradas pode virar uma raiz só: <strong>√(${bigRad} ÷ ${k})</strong>.`,
+                `Dividindo dentro da raiz: <strong>${bigRad} ÷ ${k} = ${r * r}</strong>.`,
+                `Agora ficou simples: <strong>√${r * r} = ${r}</strong>.`
+              ]
+            };
+          }
+        },
+
+        {
+          id: 5,
+          title: 'Produtos Notáveis e Fatoração',
+          desc: 'Quadrado da soma/diferença, diferença de quadrados e cálculo mental.',
+          generate() {
+            const type = randInt(1, 4);
+
+            if (type === 1) {
+              // Diferença de quadrados numérica: a^2 - b^2
+              const mid = pick([15, 20, 25, 30, 40, 50]);
+              const d = pick([1, 2, 3]);
+              const a = mid + d;
+              const b = mid - d;
+              const ans = (a + b) * (a - b);
+              return {
+                tag: 'Diferença de quadrados',
+                prompt: `Calcule rapidamente: <strong>${a}² − ${b}²</strong>`,
+                big: true,
+                hint: 'Lembre-se: a² − b² = (a + b) · (a − b)',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Aplicamos a diferença de quadrados: <strong>${a}² − ${b}² = (${a} + ${b}) × (${a} − ${b})</strong>.`,
+                  `Resolvendo os parênteses: <strong>${a + b} × ${a - b}</strong>.`,
+                  `Multiplicando: <strong>${ans}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 2) {
+              // Cálculo mental (m + d)(m - d)
+              const m = pick([20, 30, 40, 50]);
+              const d = pick([1, 2, 3]);
+              const a = m + d;
+              const b = m - d;
+              const ans = m * m - d * d;
+              return {
+                tag: 'Cálculo mental',
+                prompt: `Use produto notável para calcular: <strong>${a} × ${b}</strong>`,
+                big: true,
+                hint: `Pense em (${m} + ${d}) × (${m} − ${d})`,
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Reescrevemos como produto da soma pela diferença: <strong>(${m} + ${d}) × (${m} − ${d})</strong>.`,
+                  `Isso vira <strong>${m}² − ${d}² = ${m * m} − ${d * d}</strong>.`,
+                  `Resultado: <strong>${ans}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 3) {
+              // Fator comum em evidência
+              const k = randInt(12, 29);
+              const p1 = randInt(23, 77);
+              const p2 = 100 - p1;
+              const ans = k * 100;
+              return {
+                tag: 'Fator comum',
+                prompt: `Fatore para calcular: <strong>${k} × ${p1} + ${k} × ${p2}</strong>`,
+                big: true,
+                hint: `Coloque o ${k} em evidência`,
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Como <strong>${k}</strong> multiplica os dois termos, colocamos em evidência: <strong>${k} × (${p1} + ${p2})</strong>.`,
+                  `Dentro dos parênteses dá um número redondo: <strong>${p1} + ${p2} = 100</strong>.`,
+                  `Logo: <strong>${k} × 100 = ${ans}</strong>.`
+                ]
+              };
+            }
+
+            // Identidade x^2 + y^2 a partir de x+y e xy
+            const x = randInt(3, 8);
+            const y = randInt(2, 7);
+            const s = x + y;
+            const prod = x * y;
+            const ans = s * s - 2 * prod;
+            return {
+              tag: 'Quadrado da soma',
+              prompt: `Se <strong>x + y = ${s}</strong> e <strong>xy = ${prod}</strong>, quanto vale <strong>x² + y²</strong>?`,
+              big: false,
+              hint: 'Use (x + y)² = x² + 2xy + y²',
+              answerDisplay: String(ans),
+              check: (p) => Math.abs(p.value - ans) < 1e-6,
+              steps: [
+                `Elevando a soma ao quadrado: <strong>(x + y)² = x² + 2xy + y²</strong>.`,
+                `Substituindo os valores: <strong>${s}² = x² + y² + 2(${prod})</strong> → <strong>${s * s} = x² + y² + ${2 * prod}</strong>.`,
+                `Isolando: <strong>x² + y² = ${s * s} − ${2 * prod} = ${ans}</strong>.`
+              ]
+            };
+          }
+        },
+
+        {
+          id: 6,
+          title: 'Equações de 1º e 2º Grau',
+          desc: 'Isolar a incógnita no 1º grau e encontrar raízes inteiras no 2º grau.',
+          generate() {
+            const type = randInt(1, 4);
+
+            if (type === 1) {
+              // 1º grau simples: ax + b = c
+              const a = randInt(2, 8);
+              let x = randInt(-6, 11);
+              if (x === 0) x = 4;
+              const b = randInt(2, 18);
+              const isAdd = Math.random() < 0.5;
+              const c = isAdd ? a * x + b : a * x - b;
+              const signStr = isAdd ? `+ ${b}` : `− ${b}`;
+              const invOp = isAdd ? `− ${b}` : `+ ${b}`;
+              const rhsStep = isAdd ? c - b : c + b;
+
+              return {
+                tag: 'Equação do 1º grau',
+                prompt: `Resolva: <strong>${a}x ${signStr} = ${c}</strong>`,
+                big: true,
+                hint: 'Encontre o valor de x',
+                answerDisplay: String(x),
+                check: (p) => Math.abs(p.value - x) < 1e-6,
+                steps: [
+                  `Passamos o ${b} para o outro lado invertendo o sinal: <strong>${a}x = ${c} ${invOp}</strong>.`,
+                  `Ficamos com <strong>${a}x = ${rhsStep}</strong>.`,
+                  `Dividindo por ${a}: <strong>x = ${rhsStep} ÷ ${a} = ${x}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 2) {
+              // 1º grau com x dos dois lados: ax + b = dx + e
+              const d = randInt(2, 5);
+              const diff = randInt(2, 5);
+              const a = d + diff;
+              let x = randInt(2, 9);
+              const b = randInt(1, 12);
+              const e = diff * x + b;
+
+              return {
+                tag: 'Equação do 1º grau',
+                prompt: `Qual o valor de x em <strong>${a}x + ${b} = ${d}x + ${e}</strong>?`,
+                big: false,
+                hint: 'Agrupe os termos com x de um lado',
+                answerDisplay: String(x),
+                check: (p) => Math.abs(p.value - x) < 1e-6,
+                steps: [
+                  `Trazemos ${d}x para a esquerda e levamos ${b} para a direita: <strong>${a}x − ${d}x = ${e} − ${b}</strong>.`,
+                  `Simplificando cada lado: <strong>${diff}x = ${e - b}</strong>.`,
+                  `Dividindo por ${diff}: <strong>x = ${x}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 3) {
+              // 2º grau incompleta: x^2 - r^2 = 0
+              const r = randInt(3, 12);
+              return {
+                tag: 'Equação do 2º grau',
+                prompt: `Qual é a <strong>raiz positiva</strong> de <strong>x² − ${r * r} = 0</strong>?`,
+                big: false,
+                hint: 'Isole x² e extraia a raiz',
+                answerDisplay: String(r),
+                check: (p) => Math.abs(p.value - r) < 1e-6,
+                steps: [
+                  `Isolamos o x²: <strong>x² = ${r * r}</strong>.`,
+                  `As duas raízes são <strong>x = +${r}</strong> e <strong>x = −${r}</strong>.`,
+                  `Como a questão pediu a raiz positiva, a resposta é <strong>${r}</strong>.`
+                ]
+              };
+            }
+
+            // 2º grau completa via Soma e Produto: (x - r1)(x - r2) = 0
+            const r1 = randInt(1, 5);
+            const r2 = r1 + randInt(1, 5); // r2 > r1
+            const sum = r1 + r2;
+            const prod = r1 * r2;
+            return {
+              tag: 'Equação do 2º grau',
+              prompt: `Na equação <strong>x² − ${sum}x + ${prod} = 0</strong>, qual é a <strong>maior raiz</strong>?`,
+              big: false,
+              hint: `Pense em dois números com soma ${sum} e produto ${prod}`,
+              answerDisplay: String(r2),
+              check: (p) => Math.abs(p.value - r2) < 1e-6,
+              steps: [
+                `Por Soma e Produto, buscamos dois números cuja soma é <strong>${sum}</strong> e o produto é <strong>${prod}</strong>.`,
+                `Esses números são <strong>${r1}</strong> e <strong>${r2}</strong> (pois ${r1} + ${r2} = ${sum} e ${r1} × ${r2} = ${prod}).`,
+                `A maior das duas raízes é <strong>${r2}</strong>.`
+              ]
+            };
+          }
+        },
+
+        {
+          id: 7,
+          title: 'Razão, Proporção e Regra de Três',
+          desc: 'Grandezas diretamente e inversamente proporcionais no dia a dia.',
+          generate() {
+            const type = randInt(1, 4);
+
+            if (type === 1) {
+              // Regra de 3 direta
+              const unit = randInt(4, 12);
+              const n1 = randInt(3, 7);
+              let n2 = randInt(4, 11);
+              if (n2 === n1) n2 += 2;
+              const v1 = n1 * unit;
+              const ans = n2 * unit;
+
+              return {
+                tag: 'Regra de três direta',
+                prompt: `Se <strong>${n1} cadernos</strong> custam <strong>R$ ${v1}</strong>, quanto custarão <strong>${n2} cadernos</strong> iguais?`,
+                big: false,
+                hint: 'Mais cadernos custam mais (grandezas diretas)',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Como as grandezas são diretamente proporcionais, multiplicamos cruzado: <strong>${n1} · x = ${n2} · ${v1}</strong>.`,
+                  `Ou achamos o valor unitário: cada caderno sai por <strong>${v1} ÷ ${n1} = R$ ${unit}</strong>.`,
+                  `Para ${n2} cadernos: <strong>${n2} × ${unit} = R$ ${ans}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 2) {
+              // Regra de 3 inversa
+              const scenarios = [
+                { w1: 4, h1: 6, w2: 3, ans: 8 },
+                { w1: 6, h1: 4, w2: 8, ans: 3 },
+                { w1: 3, h1: 10, w2: 5, ans: 6 },
+                { w1: 8, h1: 3, w2: 6, ans: 4 },
+                { w1: 5, h1: 6, w2: 3, ans: 10 },
+                { w1: 4, h1: 9, w2: 6, ans: 6 }
+              ];
+              const s = pick(scenarios);
+              return {
+                tag: 'Regra de três inversa',
+                prompt: `<strong>${s.w1} pintores</strong> terminam um muro em <strong>${s.h1} horas</strong>. No mesmo ritmo, em quantas horas <strong>${s.w2} pintores</strong> fazem o serviço?`,
+                big: false,
+                hint: 'Atenção: mais pessoas levam menos tempo (inversa)',
+                answerDisplay: String(s.ans),
+                check: (p) => Math.abs(p.value - s.ans) < 1e-6,
+                steps: [
+                  `Pessoas e tempo são <strong>inversamente proporcionais</strong>, então multiplicamos em linha (reto).`,
+                  `Montando: <strong>${s.w2} · x = ${s.w1} · ${s.h1}</strong> → <strong>${s.w2}x = ${s.w1 * s.h1}</strong>.`,
+                  `Dividindo: <strong>x = ${s.w1 * s.h1} ÷ ${s.w2} = ${s.ans} horas</strong>.`
+                ]
+              };
+            }
+
+            if (type === 3) {
+              // Escala cartográfica
+              const kmPerCm = pick([2, 3, 4, 5, 8]);
+              const scale = kmPerCm * 100000;
+              const cm = randInt(3, 9);
+              const ans = kmPerCm * cm;
+              return {
+                tag: 'Escala e razão',
+                prompt: `Em um mapa de escala <strong>1 : ${scale.toLocaleString('pt-BR')}</strong>, duas cidades estão a <strong>${cm} cm</strong> de distância. Qual a distância real em <strong>km</strong>?`,
+                big: false,
+                hint: '1 km equivale a 100.000 cm',
+                answerDisplay: String(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Na escala 1 : ${scale.toLocaleString('pt-BR')}, cada 1 cm no mapa vale <strong>${scale.toLocaleString('pt-BR')} cm = ${kmPerCm} km</strong> reais.`,
+                  `Para ${cm} cm no mapa: <strong>${cm} × ${kmPerCm} km = ${ans} km</strong>.`
+                ]
+              };
+            }
+
+            // Proporção fundamental
+            const k = randInt(2, 6);
+            const b = randInt(3, 8);
+            const c = randInt(2, 7);
+            const d = b * k;
+            const x = c * k;
+            return {
+              tag: 'Proporção',
+              prompt: `Encontre x na proporção: ${fracHTML('x', d)} = ${fracHTML(c, b)}`,
+              big: true,
+              hint: 'Produto dos meios igual ao produto dos extremos',
+              answerDisplay: String(x),
+              check: (p) => Math.abs(p.value - x) < 1e-6,
+              steps: [
+                `Multiplicando cruzado: <strong>${b} · x = ${c} · ${d}</strong>.`,
+                `Note também que ${d} é ${k} vezes ${b}, então x será ${k} vezes ${c}.`,
+                `Logo, <strong>x = ${c} × ${k} = ${x}</strong>.`
+              ]
+            };
+          }
+        },
+
+        {
+          id: 8,
+          title: 'Porcentagem e Juros Simples',
+          desc: 'Descontos, acréscimos percentuais e rendimento básico.',
+          generate() {
+            const type = randInt(1, 4);
+
+            if (type === 1) {
+              // Porcentagem direta
+              const pct = pick([10, 15, 20, 25, 30, 40, 50, 75]);
+              const base = pick([60, 80, 120, 140, 160, 200, 240, 300, 400]);
+              const ans = (pct * base) / 100;
+              return {
+                tag: 'Porcentagem',
+                prompt: `Quanto é <strong>${pct}%</strong> de <strong>${base}</strong>?`,
+                big: true,
+                hint: 'Multiplique a porcentagem pelo valor e divida por 100',
+                answerDisplay: fmtDec(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Escrevemos ${pct}% como fração: <strong>${pct}/100</strong>.`,
+                  `Calculamos <strong>(${pct} × ${base}) ÷ 100 = ${pct * base} ÷ 100</strong>.`,
+                  `Resultado: <strong>${fmtDec(ans)}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 2) {
+              // Desconto percentual
+              const price = pick([80, 100, 120, 150, 200, 250, 300]);
+              const disc = pick([10, 15, 20, 25, 30]);
+              const saved = (price * disc) / 100;
+              const ans = price - saved;
+              return {
+                tag: 'Desconto percentual',
+                prompt: `Uma bolsa de <strong>R$ ${price}</strong> está com <strong>${disc}% de desconto</strong>. Qual o valor final em reais?`,
+                big: false,
+                hint: 'Calcule o desconto e subtraia do preço original',
+                answerDisplay: fmtDec(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Primeiro calculamos o desconto: <strong>${disc}% de ${price} = R$ ${fmtDec(saved)}</strong>.`,
+                  `Agora subtraímos do preço original: <strong>${price} − ${fmtDec(saved)} = R$ ${fmtDec(ans)}</strong>.`
+                ]
+              };
+            }
+
+            if (type === 3) {
+              // Acréscimo percentual
+              const price = pick([60, 80, 100, 120, 150, 200]);
+              const inc = pick([5, 10, 15, 20, 25]);
+              const added = (price * inc) / 100;
+              const ans = price + added;
+              return {
+                tag: 'Acréscimo percentual',
+                prompt: `Um plano de <strong>R$ ${price}</strong> teve reajuste de <strong>${inc}%</strong>. Qual passou a ser o novo valor?`,
+                big: false,
+                hint: 'Some o acréscimo ao valor inicial',
+                answerDisplay: fmtDec(ans),
+                check: (p) => Math.abs(p.value - ans) < 1e-6,
+                steps: [
+                  `Calculamos o aumento: <strong>${inc}% de ${price} = R$ ${fmtDec(added)}</strong>.`,
+                  `Somamos ao valor anterior: <strong>${price} + ${fmtDec(added)} = R$ ${fmtDec(ans)}</strong>.`
+                ]
+              };
+            }
+
+            // Juros Simples: J = C * i * t
+            const cap = pick([200, 300, 400, 500, 600, 800, 1000]);
+            const rate = pick([2, 3, 4, 5]);
+            const months = randInt(2, 6);
+            const interest = (cap * rate * months) / 100;
+            return {
+              tag: 'Juros simples',
+              prompt: `Aplicando <strong>R$ ${cap}</strong> a juros simples de <strong>${rate}% ao mês</strong> por <strong>${months} meses</strong>, quanto rende de <strong>juros</strong>?`,
+              big: false,
+              hint: 'Fórmula: J = Capital × taxa × tempo',
+              answerDisplay: fmtDec(interest),
+              check: (p) => Math.abs(p.value - interest) < 1e-6,
+              steps: [
+                `Usamos <strong>J = C · i · t</strong>, com C = ${cap}, i = ${rate}% (${rate}/100) e t = ${months}.`,
+                `Multiplicando: <strong>J = ${cap} × (${rate}/100) × ${months}</strong>.`,
+                `O rendimento em juros será de <strong>R$ ${fmtDec(interest)}</strong>.`
+              ]
+            };
+          }
+        }
+      ];
+
+      // Estado Persistente (localStorage)
+      function getTodayKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getYesterdayKey() {
+        const dt = new Date();
+        dt.setDate(dt.getDate() - 1);
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const d = String(dt.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function loadState() {
+        const base = {
+          batteryLen: 5,
+          streak: 0,
+          lastStudyDate: null,
+          totalStars: 0,
+          modules: {} // { [id]: { completed: bool, bestPct: number, stars: number } }
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          const state = Object.assign(base, parsed);
+          // Verifica se a ofensiva ainda está ativa (estudou hoje ou ontem)
+          const today = getTodayKey();
+          const yesterday = getYesterdayKey();
+          if (state.lastStudyDate && state.lastStudyDate !== today && state.lastStudyDate !== yesterday) {
+            state.streak = 0;
+          }
+          return state;
+        } catch (e) {
+          return base;
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // Estado da Sessão Atual
+      let session = {
+        moduleId: 1,
+        questions: [],
+        index: 0,
+        correctCount: 0,
+        input: '',
+        answered: false
+      };
+
+      // Elementos do DOM
+      const views = {
+        home: document.getElementById('view-home'),
+        practice: document.getElementById('view-practice'),
+        summary: document.getElementById('view-summary')
+      };
+
+      const el = {
+        greeting: document.getElementById('greeting-text'),
+        statStreak: document.getElementById('stat-streak'),
+        statModules: document.getElementById('stat-modules'),
+        statStars: document.getElementById('stat-stars'),
+        len5: document.getElementById('len-5'),
+        len10: document.getElementById('len-10'),
+        modulesList: document.getElementById('modules-list'),
+        progressFill: document.getElementById('progress-fill'),
+        progressCount: document.getElementById('progress-count'),
+        qTag: document.getElementById('q-tag'),
+        qPrompt: document.getElementById('q-prompt'),
+        qHint: document.getElementById('q-hint'),
+        answerBox: document.getElementById('answer-box'),
+        answerText: document.getElementById('answer-text'),
+        answerCaret: document.getElementById('answer-caret'),
+        keypad: document.getElementById('keypad'),
+        feedbackCard: document.getElementById('feedback-card'),
+        feedbackTitle: document.getElementById('feedback-title'),
+        feedbackSub: document.getElementById('feedback-sub'),
+        stepsList: document.getElementById('steps-list'),
+        nextBtn: document.getElementById('next-btn'),
+        summarySub: document.getElementById('summary-sub'),
+        sumScore: document.getElementById('sum-score'),
+        sumAcc: document.getElementById('sum-acc'),
+        sumStreak: document.getElementById('sum-streak'),
+        backupModal: document.getElementById('backup-modal'),
+        backupCode: document.getElementById('backup-code'),
+        modalToast: document.getElementById('modal-toast')
+      };
+
+      function showView(name) {
+        Object.entries(views).forEach(([key, node]) => {
+          node.classList.toggle('active', key === name);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      // Renderiza Tela Inicial
+      function renderHome() {
+        el.greeting.textContent = pick(GREETINGS);
+
+        const completedCount = Object.values(state.modules).filter((m) => m && m.completed).length;
+        el.statStreak.textContent = `${state.streak} ${state.streak === 1 ? 'dia' : 'dias'}`;
+        el.statModules.textContent = `${completedCount}/8`;
+        el.statStars.textContent = `★ ${state.totalStars}`;
+
+        el.len5.classList.toggle('active', state.batteryLen === 5);
+        el.len10.classList.toggle('active', state.batteryLen === 10);
+
+        el.modulesList.innerHTML = '';
+        MODULES.forEach((mod) => {
+          const modProgress = state.modules[mod.id];
+          const isDone = Boolean(modProgress && modProgress.completed);
+
+          const card = document.createElement('div');
+          card.className = `module-card${isDone ? ' completed' : ''}`;
+
+          const numStr = String(mod.id).padStart(2, '0');
+          const statusHTML = isDone
+            ? `<span class="module-status done">★ Concluído (${modProgress.bestPct}%)</span>`
+            : `<span class="module-status">Toque para praticar</span>`;
+
+          card.innerHTML = `
+            <button class="module-main" type="button" data-start-module="${mod.id}">
+              <span class="module-num">${isDone ? '✓' : numStr}</span>
+              <div class="module-info">
+                <h3 class="module-title">${mod.title}</h3>
+                <p class="module-desc">${mod.desc}</p>
+              </div>
+            </button>
+            <div class="module-footer">
+              ${statusHTML}
+              <a class="yt-link" href="${PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">
+                Rever aula no YouTube ↗
+              </a>
+            </div>
+          `;
+
+          card.querySelector('[data-start-module]').addEventListener('click', () => {
+            startModule(mod.id);
+          });
+
+          el.modulesList.appendChild(card);
+        });
+      }
+
+      // Inicia Bateria de Exercícios
+      function startModule(moduleId) {
+        const mod = MODULES.find((m) => m.id === moduleId);
+        if (!mod) return;
+
+        const questions = [];
+        const seenPrompts = new Set();
+        let guard = 0;
+
+        while (questions.length < state.batteryLen && guard < 60) {
+          guard++;
+          const q = mod.generate();
+          if (!seenPrompts.has(q.prompt) || guard > 35) {
+            seenPrompts.add(q.prompt);
+            questions.push(q);
+          }
+        }
+
+        session = {
+          moduleId,
+          questions,
+          index: 0,
+          correctCount: 0,
+          input: '',
+          answered: false
+        };
+
+        renderQuestion();
+        showView('practice');
+      }
+
+      function updateAnswerDisplay() {
+        if (!session.input) {
+          el.answerText.textContent = 'Toque nos números';
+          el.answerText.className = 'answer-placeholder';
+        } else {
+          el.answerText.textContent = session.input;
+          el.answerText.className = '';
+        }
+      }
+
+      function renderQuestion() {
+        const total = session.questions.length;
+        const current = session.index + 1;
+        const q = session.questions[session.index];
+
+        el.progressFill.style.width = `${((current - 1) / total) * 100}%`;
+        el.progressCount.textContent = `${current}/${total}`;
+
+        el.qTag.textContent = `Módulo ${session.moduleId} · ${q.tag}`;
+        el.qPrompt.innerHTML = q.prompt;
+        el.qPrompt.className = `q-prompt${q.big ? ' math-big' : ''}`;
+        el.qHint.textContent = q.hint;
+
+        session.input = '';
+        session.answered = false;
+        updateAnswerDisplay();
+
+        el.answerBox.className = 'answer-box focused';
+        el.answerCaret.style.display = 'inline-block';
+        el.feedbackCard.className = 'feedback-card';
+        el.stepsList.style.display = 'none';
+        el.keypad.classList.remove('hidden');
+      }
+
+      // Manipulação do Teclado Próprio
+      function handleKeyInput(key) {
+        if (session.answered) return;
+
+        if (key === '-') {
+          // Alterna sinal negativo no início
+          if (session.input.startsWith('-')) {
+            session.input = session.input.slice(1);
+          } else if (session.input.length < 14) {
+            session.input = '-' + session.input;
+          }
+          updateAnswerDisplay();
+          return;
+        }
+
+        if (key === ',') {
+          if (session.input.includes(',') || session.input.includes('/')) return;
+          if (session.input === '' || session.input === '-') {
+            session.input += '0,';
+          } else if (session.input.length < 14) {
+            session.input += ',';
+          }
+          updateAnswerDisplay();
+          return;
+        }
+
+        if (key === '/') {
+          if (session.input.includes('/') || session.input.includes(',')) return;
+          if (session.input === '' || session.input === '-') return;
+          if (session.input.length < 14) {
+            session.input += '/';
+          }
+          updateAnswerDisplay();
+          return;
+        }
+
+        // Dígito 0-9
+        if (session.input.length < 14) {
+          session.input += key;
+          updateAnswerDisplay();
+        }
+      }
+
+      function handleKeyAction(action) {
+        if (session.answered) return;
+
+        if (action === 'backspace') {
+          session.input = session.input.slice(0, -1);
+          updateAnswerDisplay();
+          return;
+        }
+
+        if (action === 'clear') {
+          session.input = '';
+          updateAnswerDisplay();
+          return;
+        }
+
+        if (action === 'submit') {
+          evaluateCurrentAnswer();
+        }
+      }
+
+      function evaluateCurrentAnswer() {
+        const parsed = parseAnswer(session.input);
+        if (!parsed) {
+          el.answerBox.style.transform = 'translateX(-4px)';
+          setTimeout(() => (el.answerBox.style.transform = 'translateX(4px)'), 70);
+          setTimeout(() => (el.answerBox.style.transform = 'translateX(0)'), 140);
+          return;
+        }
+
+        const q = session.questions[session.index];
+        const isCorrect = q.check(parsed);
+        session.answered = true;
+
+        el.answerCaret.style.display = 'none';
+        el.keypad.classList.add('hidden');
+
+        const total = session.questions.length;
+        el.progressFill.style.width = `${((session.index + 1) / total) * 100}%`;
+
+        if (isCorrect) {
+          session.correctCount++;
+          el.answerBox.className = 'answer-box correct';
+          el.feedbackCard.className = 'feedback-card success show';
+          el.feedbackTitle.textContent = pick(PRAISES);
+          el.feedbackSub.innerHTML = `Resposta confirmada: <strong>${q.answerDisplay}</strong>.`;
+          el.stepsList.style.display = 'none';
+          el.nextBtn.textContent = session.index + 1 < total ? 'Próxima questão' : 'Concluir bateria';
+        } else {
+          el.answerBox.className = 'answer-box wrong';
+          el.feedbackCard.className = 'feedback-card error show';
+          el.feedbackTitle.textContent = 'Quase, amor! Olha onde o detalhe passou:';
+
+          const specificTip = q.customFeedback ? q.customFeedback(parsed) : null;
+          el.feedbackSub.innerHTML = specificTip
+            ? `${specificTip} O resultado final é <strong>${q.answerDisplay}</strong>.`
+            : `Você digitou <strong>${session.input}</strong>, e o resultado correto é <strong>${q.answerDisplay}</strong>. Veja o passo a passo:`;
+
+          el.stepsList.innerHTML = q.steps
+            .map(
+              (step, idx) => `
+              <div class="step-item">
+                <span class="step-badge">${idx + 1}</span>
+                <span>${step}</span>
+              </div>`
+            )
+            .join('');
+          el.stepsList.style.display = 'flex';
+          el.nextBtn.textContent = session.index + 1 < total ? 'Entendi, próxima questão' : 'Ver resultado';
+        }
+      }
+
+      function advanceQuestion() {
+        if (session.index + 1 < session.questions.length) {
+          session.index++;
+          renderQuestion();
+        } else {
+          finishBattery();
+        }
+      }
+
+      function finishBattery() {
+        const total = session.questions.length;
+        const pct = Math.round((session.correctCount / total) * 100);
+
+        // Atualiza ofensiva (streak)
+        const today = getTodayKey();
+        const yesterday = getYesterdayKey();
+        if (state.lastStudyDate === today) {
+          // Já contou hoje
+        } else if (state.lastStudyDate === yesterday) {
+          state.streak += 1;
+          state.lastStudyDate = today;
+        } else {
+          state.streak = 1;
+          state.lastStudyDate = today;
+        }
+
+        // Atualiza estrelas e conclusão do módulo
+        state.totalStars += session.correctCount;
+        const prev = state.modules[session.moduleId] || { completed: false, bestPct: 0 };
+        state.modules[session.moduleId] = {
+          completed: true,
+          bestPct: Math.max(prev.bestPct, pct)
+        };
+        saveState();
+
+        el.sumScore.textContent = `${session.correctCount}/${total}`;
+        el.sumAcc.textContent = `${pct}%`;
+        el.sumStreak.textContent = `${state.streak} ${state.streak === 1 ? 'dia' : 'dias'}`;
+
+        if (pct === 100) {
+          el.summarySub.textContent = 'Gabaritou sem errar nenhuma! Orgulho demais de você.';
+        } else if (pct >= 70) {
+          el.summarySub.textContent = 'Excelente ritmo! Cada bateria deixa sua base ainda mais firme.';
+        } else {
+          el.summarySub.textContent = 'Cada passo conta, amor. Os detalhes que passaram agora já ficaram mais claros!';
+        }
+
+        showView('summary');
+      }
+
+      // Backup Exportar / Importar Código
+      function encodeBackup() {
+        const json = JSON.stringify(state);
+        return 'LM1-' + btoa(unescape(encodeURIComponent(json)));
+      }
+
+      function decodeBackup(code) {
+        const trimmed = code.trim();
+        if (!trimmed.startsWith('LM1-')) return null;
+        const raw = decodeURIComponent(escape(atob(trimmed.slice(4))));
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || typeof parsed.modules !== 'object') return null;
+        return parsed;
+      }
+
+      // Eventos
+      el.len5.addEventListener('click', () => {
+        state.batteryLen = 5;
+        saveState();
+        renderHome();
+      });
+
+      el.len10.addEventListener('click', () => {
+        state.batteryLen = 10;
+        saveState();
+        renderHome();
+      });
+
+      document.getElementById('back-home-btn').addEventListener('click', () => {
+        renderHome();
+        showView('home');
+      });
+
+      el.keypad.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn.dataset.key) handleKeyInput(btn.dataset.key);
+        if (btn.dataset.action) handleKeyAction(btn.dataset.action);
+      });
+
+      el.nextBtn.addEventListener('click', advanceQuestion);
+
+      document.getElementById('retry-btn').addEventListener('click', () => {
+        startModule(session.moduleId);
+      });
+
+      document.getElementById('summary-home-btn').addEventListener('click', () => {
+        renderHome();
+        showView('home');
+      });
+
+      // Eventos do Modal de Backup
+      document.getElementById('open-backup-btn').addEventListener('click', () => {
+        el.backupCode.value = encodeBackup();
+        el.modalToast.textContent = '';
+        el.backupModal.classList.add('open');
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        el.backupModal.classList.remove('open');
+      });
+
+      el.backupModal.addEventListener('click', (e) => {
+        if (e.target === el.backupModal) el.backupModal.classList.remove('open');
+      });
+
+      document.getElementById('copy-code-btn').addEventListener('click', async () => {
+        const code = encodeBackup();
+        el.backupCode.value = code;
+        try {
+          await navigator.clipboard.writeText(code);
+          el.modalToast.textContent = 'Código copiado, amor!';
+        } catch (err) {
+          el.backupCode.select();
+          document.execCommand('copy');
+          el.modalToast.textContent = 'Código selecionado e copiado!';
+        }
+      });
+
+      document.getElementById('import-code-btn').addEventListener('click', () => {
+        try {
+          const imported = decodeBackup(el.backupCode.value);
+          if (!imported) {
+            el.modalToast.textContent = 'Código inválido. Confira se copiou completo.';
+            return;
+          }
+          state = Object.assign(loadState(), imported);
+          saveState();
+          renderHome();
+          el.modalToast.textContent = 'Progresso restaurado com sucesso!';
+        } catch (err) {
+          el.modalToast.textContent = 'Não foi possível ler este código.';
+        }
+      });
+
+      // Inicialização
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
